@@ -4,6 +4,14 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Capacitor 9 raises the Android minimum to API 26; Blossom supports API 24.
+    ignore:
+      - dependency-name: "@capacitor/core"
+        versions: ["9.x"]
+      - dependency-name: "@capacitor/android"
+        versions: ["9.x"]
+      - dependency-name: "@capacitor/cli"
+        versions: ["9.x"]
   - package-ecosystem: "gradle"
     directory: "/android"
     schedule:

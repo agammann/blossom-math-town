@@ -31,16 +31,14 @@ The native Vega TV app has ten five-round math games, character artwork, and a d
 
 ## Install the Android app
 
-On your Android phone or tablet, **[download the Blossom APK from GitHub](https://github.com/agammann/blossom-math-town/releases/latest/download/Blossom-Android-debug.apk)**.
+On your Android phone or tablet, **[open the latest Blossom release](https://github.com/agammann/blossom-math-town/releases/latest)**. Android 7.0 or newer is required.
 
-1. Open that download link on your Android device. The APK is about 85 MB.
-2. When the download finishes, open **Blossom-Android-debug.apk** from your Downloads folder or notification.
+1. Read the update notes, then choose the `.apk` file under **Assets**.
+2. When the download finishes, open the APK from your Downloads folder or notification.
 3. If Android asks for permission, allow your browser or file manager to install this download, then choose **Install**.
 4. Open **Blossom** and play. The games, pictures, and British narration are included for offline use.
 
-You can also open the [GitHub releases page](https://github.com/agammann/blossom-math-town/releases/latest) and choose the APK under **Assets**. Android 7.0 or newer is required. The debug-signed APK was tested in an Android 16 emulator. Physical phones and tablets still need testing.
-
-**Updating from v1.0.2:** v1.0.3 uses a different debug signing certificate. Uninstall the previous Blossom debug app before installing this APK. Android cannot replace the old app with a differently signed build. Uninstalling clears any app-local settings. The games and narration are unchanged; this release also protects the local source preview server from asset-path swaps.
+**Updating from a debug build:** Moving from v1.0.2 to v1.0.3 requires a reinstall because their debug keys differ. Android v1.0.4 uses a dedicated signing key. Switching from either debug build to v1.0.4 also requires a one-time reinstall. Uninstalling clears local data and settings. Download the new APK before uninstalling. For later updates signed with the same release key, install over the existing app.
 
 ## Run the browser version locally
 
@@ -91,7 +89,7 @@ cd android
 
 The APK is at `android/app/build/outputs/apk/debug/app-debug.apk`. If Gradle cannot find the SDK, set `ANDROID_HOME` or let Android Studio create its local `local.properties`. After any edit to `web/`, run `npm run android:sync` again before building.
 
-The downloadable APK is **debug-signed for testing**, not a Play Store release. A production release needs your own signing key and normal store preparation. Keep signing keys out of Git. Android browser behavior can vary with the installed Android System WebView.
+Use debug APKs for development only. For GitHub releases, follow the [Android signing and upgrade checks](docs/ANDROID_RELEASE.md). Keep signing keys out of Git.
 
 ## Play and accessibility
 
@@ -144,6 +142,6 @@ Code and original Blossom illustrations are offered under the [MIT license](LICE
 
 ## Routine Android CI boundary
 
-`Verify Android` checks the optional Google Services plugin with synthetic configuration, removes the fixture, and rebuilds the regular offline Android wrapper from clean build outputs. The hosted runner checks that the debug APK carries the matching web assets and a valid signature, requests no Internet permission, and contains no fixture Google application ID. The passing job retains the APK, asset hashes and runner/JDK evidence for 14 days.
+`Verify Android` checks the optional Google Services plugin with synthetic configuration, removes the fixture, and rebuilds the regular offline Android wrapper from clean build outputs. The hosted runner checks that the debug APK carries the matching web assets and a valid signature, requests no Internet permission, and contains no fixture Google application ID. The passing job checks web assets in the unsigned release APK too. It retains both APKs, asset hashes and runner/JDK evidence for 14 days.
 
 This is an APK **compile/content gate**, not fresh-install or Android/TV emulator validation. Mobile/TV navigation, Back/relaunch, media/audio, storage recovery and accessibility still need a compatible disposable emulator/device. Native Vega packages require the separate Vega SDK and supported virtual device; an Android result does not establish Vega behavior. Physical Fire TV hardware performance must be measured before bundle optimization. Nothing in this lane publishes an APK or contacts a companion/provider.

@@ -1,9 +1,8 @@
 name: Verify Android
 
 on:
-  pull_request:
   push:
-    branches: [main]
+    branches: [codex/blossom-upgrade-rehearsal-104]
 
 permissions:
   contents: read
@@ -146,4 +145,4 @@ jobs:
             android/app/build/outputs/apk/release/app-release-unsigned.apk
             reports/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 1

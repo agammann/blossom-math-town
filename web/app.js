@@ -104,7 +104,7 @@ function openView(view) {
   document.title=`${GAMES[view].title} — Blossom`;
   $('#app').innerHTML=`<section class="activity">
     <div class="activity-header"><div class="activity-title"><button class="town-back" id="town-back">Town</button><h1 tabindex="-1">${GAMES[view].title}</h1></div>
-    <div class="mode-tabs" aria-label="Lesson mode"><button id="watch-tab" class="selected" aria-pressed="true">Watch ${name}</button><button id="practice-tab" aria-pressed="false">My turn</button></div></div>
+    <div class="mode-tabs" aria-label="Lesson mode"><button id="watch-tab" class="selected" aria-pressed="true">Watch ${name}</button><button id="practice-tab" aria-label="My turn practice mode" aria-pressed="false">My turn</button></div></div>
     ${tvMode?'<p class="tv-controls-note">Arrows move · Select chooses · Back returns to town</p>':''}
     <div class="lesson-layout"><aside class="teacher" aria-label="Your monster teacher"><p class="teacher-name">${view==='shape'?'Ziggy':name}</p><div class="teachers-art">${art(character(),'class="teacher-image"')}${view==='shape'?'<img class="teacher-buddy" src="assets/sunny.webp" alt="Sunny is helping too">':''}</div>
       <div class="speech"><p id="caption" role="status" aria-live="polite" aria-atomic="true"></p><div class="replay-line"><button id="replay-caption" class="replay-caption">${icons.replay}Hear again</button><span class="caption-note" id="speech-mode">Captions on</span></div></div></aside>

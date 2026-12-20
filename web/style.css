@@ -137,3 +137,5 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 @media(max-width:360px){.destination-title{font-size:.94rem}.destination-skill{font-size:.78rem}}
 .calm .friend-sprite{animation:none!important;transition:none!important;transform:none!important}.calm .friend-sprite img{transition:none!important}
 @media(prefers-reduced-motion:reduce){.friend-sprite{animation:none!important;transition:none!important;transform:none!important}.friend-sprite img{transition:none!important}}
+
+#hint{scroll-margin-bottom:16px}

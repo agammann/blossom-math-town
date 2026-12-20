@@ -220,8 +220,12 @@ function answerCount(answer) {
     renderWork();say(`You got it! There ${state.given===1?'is one berry':`are ${WORDS[state.given]} berries`}. Lovely counting!`);
     $('#next-round').focus({preventScroll:true});
   } else {
-    state.wrong=answer;state.feedbackType='retry';state.feedback='Let’s try again. Touch each berry once.';
-    renderWork();say("Let's have another look. Touch each berry once, or count with me!");
+    state.wrong=answer;state.feedbackType='retry';state.feedback=state.feedback
+      ?'Try Count with Pip. The last number tells you how many.'
+      :'Let’s try again. Touch each berry once.';
+    renderWork();
+    $('#hint').scrollIntoView({block:'nearest'});
+    say("Let's have another look. Touch each berry once, or count with me!");
   }
 }
 function toggleSpace(index) {

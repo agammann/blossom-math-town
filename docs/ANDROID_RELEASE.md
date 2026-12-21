@@ -10,7 +10,7 @@ The public SHA-256 certificate fingerprint for the Android release line starting
 
 1. On the signing computer, use Android Studio's **Generate Signed Bundle / APK → APK → Create new** to create a dedicated keystore outside the checkout and synced folders. Use a unique password, a Blossom-specific alias and at least 25 years of validity. Keep credentials in a password manager. Never upload the keystore or put passwords in commands, Gradle files or CI.
 2. Save an encrypted backup on a separate device. Restore it to a private temporary location. Run `keytool -list -v -keystore KEYSTORE -alias ALIAS` with the actual path and alias on each copy. Compare the SHA-256 certificate fingerprints and record the verified fingerprint separately.
-3. In a disposable copy of the reviewed source, set only the Android version to `1.0.3-rehearsal` (code 4). Build a private release APK as below with the **restored** key. Verify its signer with `apksigner verify --print-certs rehearsal.apk`. Keep this file private for the emulator test.
+3. In a disposable copy of the reviewed source, set only the Android version to `1.0.3-rehearsal` (code 4). Build a private release APK as below with the **restored** key. Verify its signer with `apksigner verify --verbose --print-certs rehearsal.apk`. Keep this file private for the emulator test.
 4. For every subsequent build, select the **existing** keystore and alias. If the key is missing, stop and restore it from backup.
 
 ## Build and check the final APK
@@ -22,6 +22,8 @@ Download the **previous published APK** from GitHub and verify its file hash aga
 ```sh
 python scripts/verify-apk.py --apk candidate.apk --report android/build/apk-report.json
 ```
+
+The release checker requires `Number of signers: 1` and exactly one certificate SHA-256 digest. Build Tools 36.0.0 labels the signer `Signer #1` and 37.0.0 uses `V3.0 Signer:`. Compare the certificate digest with the recorded fingerprint. The public key digest is a separate value.
 
 For **1.0.4 only**, replace `VERIFIED_SHA256` with the fingerprint from the verified backup (hex, with or without colons). This check pins the exact published 1.0.3 APK and requires a different, explicitly selected signer. It reports a reinstall, never an in-place upgrade.
 

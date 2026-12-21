@@ -10,21 +10,36 @@ APP_ID = "io.github.agammann.blossom"
 LAST_DEBUG_APK = "6c6fc909b060885eb567b0c98f7ef6499903ac18c2c43389f0a1e46676ea993e"
 
 
+def signing_certificate(signature, path):
+    lines = signature.splitlines()
+    counts = [line for line in lines if re.match(r"\s*Number of signers\b", line, re.I)]
+    # Count even unknown or malformed records before accepting either Build Tools format.
+    certs = [line for line in lines if re.search(r"\bcertificate\s+SHA-?256\b", line, re.I)]
+    if counts != ["Number of signers: 1"] or len(certs) != 1:
+        raise ValueError(f"{path}: expected exactly one signing certificate")
+    match = re.fullmatch(r"(Signer #1|V3\.0 Signer:) certificate SHA-256 digest: ([0-9a-fA-F]{64})",
+                         certs[0])
+    signer_lines = [line for line in lines if re.search(r"\bSigner\b", line)]
+    if not match or any(not line.startswith(match[1] + " ") for line in signer_lines):
+        raise ValueError(f"{path}: expected exactly one signing certificate")
+    if any(re.fullmatch(r"[0-9a-fA-F]+", line.strip()) for line in lines):
+        raise ValueError(f"{path}: unexpected digest continuation")
+    return match[2].lower()
+
+
 def inspect_apk(path):
     def run(tool, *args):
         return subprocess.check_output([shutil.which(tool) or tool, *args, str(path.resolve())],
                                        text=True, encoding="utf-8")
 
-    signature = run("apksigner", "verify", "--print-certs")
-    certs = re.findall(r"^Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]{64})$", signature, re.M)
-    if len(certs) != 1:
-        raise ValueError(f"{path}: expected exactly one signing certificate")
+    signature = run("apksigner", "verify", "--verbose", "--print-certs")
+    cert = signing_certificate(signature, path)
     badging = run("aapt", "dump", "badging")
     package = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", badging, re.M)
     if not package or package[1] != APP_ID:
         raise ValueError(f"{path}: expected package {APP_ID}")
     debug = "application-debuggable" in badging.splitlines() or "CN=Android Debug" in signature
-    return int(package[2]), package[3], certs[0].lower(), debug
+    return int(package[2]), package[3], cert, debug
 
 
 def check(previous, candidate, first_release_cert=None):

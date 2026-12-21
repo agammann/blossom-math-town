@@ -122,6 +122,7 @@ function openView(view) {
 function setMode(mode) {
   stopFlow();
   state.mode=mode;
+  state.hint=false;
   state.round=0;
   state.finished=false;
   state.solved=false;

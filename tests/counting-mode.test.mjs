@@ -13,7 +13,7 @@ test('switching from Watch back to My turn clears the previous basket’s wrong 
   }
   const globals={
     location:{hash:'#count',search:''},
-    window:{addEventListener(){},scrollTo(){}},
+    window:{addEventListener(type,fn){this[type]=fn;},scrollTo(){}},
     document:{documentElement:{dataset:{}},body:element('body'),querySelector:element,addEventListener(){}},
     matchMedia:()=>({matches:false,addEventListener(){}}),
   };
@@ -41,4 +41,14 @@ test('switching from Watch back to My turn clears the previous basket’s wrong 
   assert.doesNotMatch(work(),/\bwrong\b|feedback retry/);
   element('#answer-3').onclick();
   assert.match(work(),/Yes! 3 berries/);
+
+  location.hash='#snack';
+  window.hashchange();
+  element('#practice-tab').onclick();
+  element('#hint').onclick();
+  assert.match(work(),/frame-cell [^"]*hint/);
+  element('#watch-tab').onclick();
+  assert.doesNotMatch(work(),/frame-cell [^"]*hint/);
+  element('#practice-tab').onclick();
+  assert.doesNotMatch(work(),/frame-cell [^"]*hint/);
 });

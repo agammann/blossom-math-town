@@ -127,6 +127,7 @@ function setMode(mode) {
   state.solved=false;
   state.marked=[];
   state.added=[];
+  state.wrong=null;
   state.feedback='';
   state.feedbackType='';
   state.given=isExtra(state.view)||isMore(state.view)?null:mode==='watch'?(state.view==='count'?3:6):roundValue(state.view,state.set,0);

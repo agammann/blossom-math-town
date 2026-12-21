@@ -4,7 +4,7 @@ A friendly kindergarten math town with **10 playable games and 9 original monste
 
 **[Play Blossom](https://blossom-math-town.alx21.chatgpt.site/)** · **[GitHub browser demo](https://agammann.github.io/blossom-math-town/)** · **[Android APK and source downloads](https://github.com/agammann/blossom-math-town/releases/latest)**
 
-Press **Try Counting Garden first** above the monster friends, then **My turn** to count berries with Pip.
+[**Count three berries with Pip**](https://agammann.github.io/blossom-math-town/#count). Choose **My turn**, then try **1**. **Count with Pip** numbers each berry in turn. Pick **3** to open the next basket.
 
 ![The Blossom town and its nine monster teachers](docs/town.png)
 

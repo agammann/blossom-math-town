@@ -40,7 +40,9 @@ On your Android phone or tablet, **[open the latest Blossom release](https://git
 3. If Android asks for permission, allow your browser or file manager to install this download, then choose **Install**.
 4. Open **Blossom** and play. The games, pictures, and British narration are included for offline use.
 
-**Updating from a debug build:** Moving from v1.0.2 to v1.0.3 requires a reinstall because their debug keys differ. Android v1.0.4 uses a dedicated signing key. Switching from either debug build to v1.0.4 also requires a one-time reinstall. Uninstalling clears local data and settings. Download the new APK before uninstalling. For later updates signed with the same release key, install over the existing app.
+**Updating from v1.0.4 or later** — Install updates signed with the same release key over the existing app.
+
+**Updating from v1.0.2 or v1.0.3** — These debug builds used different keys from each other and from the release key introduced in v1.0.4. Download the new APK first, then uninstall the old app and install the new APK. Uninstalling clears local data and settings.
 
 ## Run the browser version locally
 

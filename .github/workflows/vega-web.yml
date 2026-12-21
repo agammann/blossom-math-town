@@ -18,9 +18,12 @@ jobs:
       - name: Exercise TV navigation in Chrome
         shell: bash
         run: |
-          node scripts/serve.mjs vega-web > "$RUNNER_TEMP/vega-server.log" 2>&1 &
+          chrome=$(command -v google-chrome-stable || command -v google-chrome || command -v chromium || command -v chromium-browser) || {
+            echo "Chrome or Chromium not found on PATH" >&2
+            exit 1
+          }
+          "$chrome" --version
+          node scripts/serve.mjs vega-web &
           server_pid=$!
-          google-chrome --headless --no-sandbox --disable-gpu --remote-debugging-port=9222 --user-data-dir="$RUNNER_TEMP/vega-chrome" about:blank > "$RUNNER_TEMP/vega-chrome.log" 2>&1 &
-          chrome_pid=$!
-          trap 'kill "$server_pid" "$chrome_pid" 2>/dev/null || true' EXIT
-          node scripts/test-vega-tv.mjs
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" || true' EXIT
+          node scripts/test-vega-tv.mjs "$chrome"

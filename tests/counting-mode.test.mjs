@@ -6,7 +6,7 @@ test('switching from Watch back to My turn clears the previous basket’s wrong 
   const elements=new Map();
   function element(selector){
     if(!elements.has(selector))elements.set(selector,{
-      classList:{toggle(){},remove(){}},setAttribute(){},focus(){},scrollIntoView(){},
+      classList:{toggle(){},remove(){},add(){}},setAttribute(){},focus(){},scrollIntoView(){},querySelector:element,removeEventListener(){},style:{removeProperty(){},setProperty(){}},
       addEventListener(type,handler){this['on'+type]=handler;},
     });
     return elements.get(selector);
@@ -51,4 +51,17 @@ test('switching from Watch back to My turn clears the previous basket’s wrong 
   assert.doesNotMatch(work(),/frame-cell [^"]*hint/);
   element('#practice-tab').onclick();
   assert.doesNotMatch(work(),/frame-cell [^"]*hint/);
+  // A town quick selector lists and routes every existing game, rather than duplicating activities.
+  location.hash='';
+  window.hashchange();
+  const choices=[...element('#app').innerHTML.matchAll(/<option value="([^"]+)">/g)].map(m=>m[1]);
+  assert.equal(choices.length,10);
+  assert.equal(new Set(choices).size,10);
+  for(const choice of choices){
+    element('#quick-game').onchange({target:{value:choice}});
+    assert.equal(location.hash,choice);
+  }
+  element('#quick-game').onchange({target:{value:'not-a-game'}});
+  assert.equal(location.hash,choices.at(-1));
+
 });

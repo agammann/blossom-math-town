@@ -139,3 +139,6 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 @media(prefers-reduced-motion:reduce){.friend-sprite{animation:none!important;transition:none!important;transform:none!important}.friend-sprite img{transition:none!important}}
 
 #hint{scroll-margin-bottom:16px}
+
+.quick-game-label {pointer-events:auto;display:flex; flex-direction:column; gap:.35rem; align-items:center; margin:.7rem auto; font-weight:700; width:min(100%,23rem)}
+.quick-game-label select {pointer-events:auto;font:inherit; color:#212450; border:2px solid #797caa; border-radius:12px; background:#fff; padding:.5rem .8rem; min-height:44px; width:100%}

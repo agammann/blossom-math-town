@@ -28,7 +28,23 @@ export function moreRound(view,set,index){
   if(view==='subtract'){const [a,b]=SUB_ROUNDS[n%SUB_ROUNDS.length];return {a,b};}
   if(view==='trail')return {start:(Math.floor(n/4)*5)%18,missing:(n+2)%4};
   if(view==='pattern'){const unit=units[n%units.length];return {unit,patternLength:unit.length*2+(n%2)};}
-  if(view==='sort'){const rule=['colour','shape','size'][n%3],objects=sortObjects(n);return {rule,target:objects[(n*2)%9][rule],objects};}
+  if(view==='sort'){
+    const rule=['colour','shape','size'][n%3],objects=sortObjects(n);
+    const target=objects[(n*2)%9][rule];
+    // Each rule occurs three times per nine rounds. Colours already cycle
+    // through rows, so rotate the matching columns for shape and size.
+    const shift=rule==='colour'?0:Math.floor(n/3)%3;
+    const layout=objects.map((_,i)=>objects[(i+shift)%9]);
+    // Apply the same permutation to all three turns of a rule in this block.
+    // Each cell then matches once. Seed zero keeps the lesson board intact.
+    let seed=Math.floor(n/9)+3*(n%3);
+    for(let i=layout.length-1;i>0;i--){
+      const j=(i+seed)%(i+1);
+      [layout[i],layout[j]]=[layout[j],layout[i]];
+      seed=(seed*31)>>>0;
+    }
+    return {rule,target,objects:layout};
+  }
   if(view==='measure')return {top:n%5===2?4:2+(n*3)%7,bottom:n%5===2?4:1+(n*5+3)%8,ask:n%2?'shorter':'longer'};
   throw new RangeError('Unknown game');
 }

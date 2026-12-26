@@ -52,3 +52,30 @@ test('Sorting requires all and only matching objects, independent of selection o
     assert.equal(checkSort(objects,rule,target,[...wanted,objects.findIndex(object=>object[rule]!==target)]),false);
   }
 });
+test('Sorting keeps the lesson board and spreads each rule evenly across all nine cells',()=>{
+  const lesson=moreRound('sort',0,0);
+  for(const [i,object] of lesson.objects.entries()){
+    assert.equal(object.colour,['red','blue','yellow'][Math.floor(i/3)]);
+    assert.equal(object.shape,['circle','triangle','square'][i%3]);
+    assert.equal(object.size,i%3===1?'small':'large');
+  }
+  const targets={colour:['red','yellow','blue'],shape:['circle'],size:['small','large']};
+  const hits={colour:Array(9).fill(0),shape:Array(9).fill(0),size:Array(9).fill(0)};
+  for(let n=0;n<180;n++){
+    const set=Math.floor(n/5),index=n%5;
+    const round=moreRound('sort',set,index);
+    assert.deepEqual(moreRound('sort',set,index),round);
+    const {objects,rule,target}=round;
+    assert.equal(rule,['colour','shape','size'][n%3]);
+    const cycle=targets[rule];
+    assert.equal(target,cycle[Math.floor(n/3)%cycle.length]);
+    assert.equal(objects.length,9);
+    const wanted=objects.flatMap((o,i)=>o[rule]===target?[i]:[]);
+    assert.equal(wanted.length,3);
+    assert(checkSort(objects,rule,target,wanted));
+    for(const i of wanted)hits[rule][i]++;
+    if(n%9===8){
+      for(const [name,counts] of Object.entries(hits))assert.deepEqual(counts,Array(9).fill((n+1)/9),name);
+    }
+  }
+});

@@ -32,6 +32,9 @@ test('switching from Watch back to My turn clears the previous basket’s wrong 
   element('#answer-3').onclick();
   assert.match(work(),/class="answer wrong[^"]*" id="answer-3"/);
   assert.match(work(),/feedback retry/);
+  const secondBasket=work();
+  element('#practice-tab').onclick();
+  assert.equal(work(),secondBasket,'My turn must preserve active practice and feedback');
 
   element('#watch-tab').onclick();
   assert.match(work(),/Little lesson/);

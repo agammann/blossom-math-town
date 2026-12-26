@@ -112,7 +112,7 @@ function openView(view) {
       <section class="work-area" id="work" aria-label="Math play area"></section></div></section>`;
   $('#town-back').onclick=()=>navigate('town');
   $('#watch-tab').onclick=()=>setMode('watch');
-  $('#practice-tab').onclick=()=>setMode('practice');
+  $('#practice-tab').onclick=()=>{if(state.mode!=='practice')setMode('practice');};
   $('#replay-caption').onclick=()=>{stopFlow();renderWork();void say(state.caption);};
   renderWork();
   updateVoiceUi();
